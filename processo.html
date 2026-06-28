@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Processo — Caio Pires</title>
+  <meta name="description" content="Do levantamento dos Substantivos Visuais ao símbolo finalizado — o mesmo processo em todos os projetos. Entenda cada etapa antes de começar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ─── Nav ──────────────────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Caio Pires<span>®</span></a>
+      <ul class="nav__links">
+        <li><a href="processo.html" style="color:var(--text)">O Processo</a></li>
+        <li><a href="index.html#portfolio">Portfólio</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="#contato" class="btn btn--primary nav__cta">Iniciar projeto</a>
+      <button class="nav__hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── Hero do Processo ──────────────────────────────────────── -->
+  <section class="ph-hero">
+    <div class="container">
+      <p class="label">O Processo</p>
+      <h1>Do conceito ao símbolo — o mesmo processo em todos os projetos.</h1>
+      <p>
+        Esse é o guia completo da metodologia. Funciona tanto pra quem ainda
+        está avaliando contratar, quanto pra quem já fechou e quer entender
+        o que vem a seguir.
+      </p>
+      <div class="ph-hero__meta">
+        <div class="ph-hero__meta-item">
+          <strong>4</strong>
+          <span>etapas do processo</span>
+        </div>
+        <div class="ph-hero__meta-item">
+          <strong>50</strong>
+          <span>sketches por projeto</span>
+        </div>
+        <div class="ph-hero__meta-item">
+          <strong>15</strong>
+          <span>opções na apresentação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Índice do processo ────────────────────────────────────── -->
+  <nav aria-label="Navegação do processo" style="border-bottom:1px solid var(--line);background:var(--bg-raised);">
+    <div class="container" style="display:flex;gap:2rem;overflow-x:auto;padding-top:1rem;padding-bottom:1rem;scrollbar-width:none;">
+      <a href="#substantivos" style="font-size:.8rem;color:var(--muted);white-space:nowrap;transition:color .2s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">01 — Substantivos Visuais</a>
+      <a href="#sketches"    style="font-size:.8rem;color:var(--muted);white-space:nowrap;transition:color .2s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">02 — Cinquenta Sketches</a>
+      <a href="#vetorizacao" style="font-size:.8rem;color:var(--muted);white-space:nowrap;transition:color .2s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">03 — Vetorização e Grid</a>
+      <a href="#revisao"     style="font-size:.8rem;color:var(--muted);white-space:nowrap;transition:color .2s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">04 — Apresentação e Revisão</a>
+    </div>
+  </nav>
+
+  <!-- ─── Etapa 01 — Substantivos Visuais ─────────────────────────── -->
+  <section class="etapa" id="substantivos">
+    <div class="container">
+      <div class="etapa__inner">
+
+        <div class="etapa__text">
+          <div class="etapa__tag">
+            <span class="etapa__tag-num">ETAPA 01</span>
+            <span class="etapa__tag-divider"></span>
+            <span class="label">Substantivos Visuais</span>
+          </div>
+          <h2>O que dá pra desenhar sem precisar de explicação?</h2>
+          <p>
+            Antes de qualquer rascunho, mapeamos os <strong>substantivos visuais</strong>
+            que representam o que a marca quer comunicar. A regra é simples:
+            <strong>um conceito só vira candidato se dá pra traduzir em forma geométrica
+            sem precisar de legenda</strong>.
+          </p>
+          <p>
+            "Inovação" é abstrato — não dá pra desenhar diretamente. Mas "cubo", "grade"
+            e "ponto de intersecção" são formas que <em>evocam</em> estrutura e precisão
+            sem precisar de explicação. Essa tradução é o coração do processo.
+          </p>
+          <p>
+            O resultado é uma lista de 10 a 20 substantivos que guiam todo o processo
+            de criação. Você participa dessa etapa — ela é colaborativa por definição.
+          </p>
+
+          <div class="etapa__example">
+            <p class="etapa__example-label">Exemplo — Marca de arquitetura</p>
+            <div class="etapa__example-chain">
+              <span class="tag">solidez</span>
+              <span class="arrow">→</span>
+              <span class="tag tag--accent">cubo</span>
+              <span class="tag tag--accent">bloco</span>
+              <span class="tag tag--accent">quadrado</span>
+            </div>
+            <div class="etapa__example-chain" style="margin-top:.75rem;">
+              <span class="tag">precisão</span>
+              <span class="arrow">→</span>
+              <span class="tag tag--accent">grade</span>
+              <span class="tag tag--accent">módulo</span>
+              <span class="tag tag--accent">ângulo</span>
+            </div>
+            <div class="etapa__example-chain" style="margin-top:.75rem;">
+              <span class="tag">equilíbrio</span>
+              <span class="arrow">→</span>
+              <span class="tag tag--accent">círculo</span>
+              <span class="tag tag--accent">eixo</span>
+              <span class="tag tag--accent">simetria</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="etapa__visual">
+          <div class="visual-sketch">
+            <div class="visual-sketch__grid" aria-hidden="true"></div>
+            <svg viewBox="0 0 120 120">
+              <!-- Filled geometric primitives — composição de substantivos visuais -->
+              <!-- Círculo grande (base — "equilíbrio") -->
+              <circle cx="60" cy="55" r="34" fill="var(--text)" opacity=".9"/>
+              <!-- Triângulo sobreposto inferior ("precisão / ângulo") -->
+              <polygon points="60,90 90,44 30,44" fill="var(--bg-raised)" opacity=".9"/>
+              <!-- Quadrado central pequeno ("módulo / estrutura") -->
+              <rect x="46" y="41" width="28" height="28" fill="var(--accent)"/>
+              <!-- Ponto central (âncora do grid) -->
+              <circle cx="60" cy="55" r="3.5" fill="var(--bg-raised)"/>
+              <!-- Linha de eixo sutil -->
+              <line x1="60" y1="18" x2="60" y2="92" stroke="var(--accent)" stroke-width=".4" stroke-dasharray="2 3" opacity=".35"/>
+            </svg>
+          </div>
+          <p style="font-size:.72rem;color:var(--faint);margin-top:.75rem;text-align:center;letter-spacing:.06em;">
+            Círculo · triângulo · quadrado — formas que viram símbolo
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Etapa 02 — Cinquenta Sketches ────────────────────────── -->
+  <section class="etapa etapa--reverse" id="sketches" style="background:var(--bg-raised);">
+    <div class="container">
+      <div class="etapa__inner">
+
+        <div class="etapa__text">
+          <div class="etapa__tag">
+            <span class="etapa__tag-num">ETAPA 02</span>
+            <span class="etapa__tag-divider"></span>
+            <span class="label">Cinquenta Sketches</span>
+          </div>
+          <h2>A ideia antes da forma perfeita.</h2>
+          <p>
+            Com os Substantivos Visuais mapeados, começam os rascunhos à mão.
+            O objetivo é <strong>quantidade antes de qualidade</strong> — cinquenta
+            sketches que exploram todas as combinações possíveis entre os nouns
+            levantados.
+          </p>
+          <p>
+            Cada rascunho é um experimento: sobreposição de formas, espaço
+            negativo, ritmo visual entre elementos, variações de proporção.
+            A maioria não chega a lugar nenhum — e é exatamente isso que
+            torna as que chegam tão precisas.
+          </p>
+          <p>
+            As técnicas mais exploradas nessa etapa:
+          </p>
+          <ul style="margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem;">
+            <li style="font-size:.8rem;border:1px solid var(--line);color:var(--muted);padding:.3rem .75rem;">Sobreposição geométrica</li>
+            <li style="font-size:.8rem;border:1px solid var(--line);color:var(--muted);padding:.3rem .75rem;">Espaço negativo</li>
+            <li style="font-size:.8rem;border:1px solid var(--line);color:var(--muted);padding:.3rem .75rem;">Ritmo visual</li>
+            <li style="font-size:.8rem;border:1px solid var(--line);color:var(--muted);padding:.3rem .75rem;">Virada inesperada</li>
+            <li style="font-size:.8rem;border:1px solid var(--line);color:var(--muted);padding:.3rem .75rem;">Síntese de forma</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Por que 50 e não 5?</strong> Porque os primeiros 15 rascunhos
+            quase sempre são as ideias óbvias — o que qualquer designer entregaria.
+            O que diferencia o resultado é o que aparece entre o rascunho 30 e o 50,
+            quando as combinações inesperadas começam a surgir.
+          </div>
+        </div>
+
+        <div class="etapa__visual">
+          <div class="visual-count" aria-label="Cinquenta sketches — visualização">
+            <!-- 50 dots — accent = ideias selecionadas, text = final -->
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot"></div>
+            <div class="visual-count__dot"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--active"></div>
+            <div class="visual-count__dot visual-count__dot--active"></div><div class="visual-count__dot visual-count__dot--final"></div>
+            <div class="visual-count__dot visual-count__dot--final"></div><div class="visual-count__dot visual-count__dot--final"></div>
+            <div class="visual-count__dot visual-count__dot--final"></div><div class="visual-count__dot visual-count__dot--final"></div>
+          </div>
+          <div style="display:flex;gap:1.5rem;margin-top:.75rem;font-size:.72rem;color:var(--faint);letter-spacing:.06em;">
+            <span style="display:flex;align-items:center;gap:.4rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block;"></span>Descartados</span>
+            <span style="display:flex;align-items:center;gap:.4rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;"></span>Selecionados</span>
+            <span style="display:flex;align-items:center;gap:.4rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--text);display:inline-block;"></span>Vetorizados</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Etapa 03 — Vetorização e Grid ────────────────────────── -->
+  <section class="etapa" id="vetorizacao">
+    <div class="container">
+      <div class="etapa__inner">
+
+        <div class="etapa__text">
+          <div class="etapa__tag">
+            <span class="etapa__tag-num">ETAPA 03</span>
+            <span class="etapa__tag-divider"></span>
+            <span class="label">Vetorização e Grid</span>
+          </div>
+          <h2>A precisão que garante que funciona em qualquer contexto.</h2>
+          <p>
+            Os melhores sketches são reconstruídos em vetor sobre um grid geométrico.
+            Essa etapa não é sobre "fazer mais bonito" — é sobre
+            <strong>garantir que o símbolo funciona em todos os contextos de uso</strong>.
+          </p>
+          <p>
+            Cada símbolo é testado obrigatoriamente em três condições antes
+            de seguir para a apresentação:
+          </p>
+          <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:.6rem;">
+            <li style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--muted);">
+              <span style="width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0;"></span>
+              Funciona em 16×16 pixels (ícone de app)?
+            </li>
+            <li style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--muted);">
+              <span style="width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0;"></span>
+              Funciona em preto sólido, sem gradiente, sem efeito?
+            </li>
+            <li style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--muted);">
+              <span style="width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0;"></span>
+              Funciona em fundo branco e em fundo preto?
+            </li>
+          </ul>
+          <p style="margin-top:1rem;">
+            Se não passa nesses três testes, volta para ajuste antes de ser
+            apresentado. <strong>Símbolo bom funciona na versão mais simples possível.</strong>
+          </p>
+        </div>
+
+        <div class="etapa__visual">
+          <div class="visual-vector">
+            <svg viewBox="0 0 160 160" fill="none">
+              <!-- Grid lines -->
+              <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--line)" stroke-width=".5"/>
+                </pattern>
+              </defs>
+              <rect width="160" height="160" fill="url(#grid)"/>
+              <!-- Construction circles (gold) -->
+              <circle cx="80" cy="80" r="40" stroke="var(--accent)" stroke-width=".5" stroke-dasharray="3 3" opacity=".4"/>
+              <circle cx="80" cy="80" r="28" stroke="var(--accent)" stroke-width=".5" stroke-dasharray="3 3" opacity=".25"/>
+              <!-- Final symbol -->
+              <path d="M80 42 L106 57 L106 87 C106 104 80 118 80 118 C80 118 54 104 54 87 L54 57 Z"
+                    stroke="var(--text)" stroke-width="1.5"/>
+              <!-- Center cross -->
+              <line x1="80" y1="65" x2="80" y2="100" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="66" y1="80" x2="94" y2="80" stroke="var(--text)" stroke-width="1.5"/>
+              <!-- Axis lines -->
+              <line x1="80" y1="10" x2="80" y2="150" stroke="var(--accent)" stroke-width=".4" stroke-dasharray="2 3" opacity=".3"/>
+              <line x1="10" y1="80" x2="150" y2="80" stroke="var(--accent)" stroke-width=".4" stroke-dasharray="2 3" opacity=".3"/>
+            </svg>
+          </div>
+          <p style="font-size:.72rem;color:var(--faint);margin-top:.75rem;text-align:center;letter-spacing:.06em;">
+            Reconstrução vetorial sobre grid geométrico
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Etapa 04 — Apresentação e Revisão ────────────────────── -->
+  <section class="etapa etapa--reverse" id="revisao" style="background:var(--bg-raised);">
+    <div class="container">
+      <div class="etapa__inner">
+
+        <div class="etapa__text">
+          <div class="etapa__tag">
+            <span class="etapa__tag-num">ETAPA 04</span>
+            <span class="etapa__tag-divider"></span>
+            <span class="label">Apresentação e Revisão</span>
+          </div>
+          <h2>Quinze opções. Uma conversa com estrutura.</h2>
+          <p>
+            A apresentação acontece em rodada única: <strong>15 opções em preto
+            e branco, sem tipografia definitiva ainda</strong>. O foco é na ideia —
+            na força do símbolo isolado — antes de qualquer decisão de cor ou fonte.
+          </p>
+          <p>
+            A forma de dar feedback também segue uma estrutura:
+          </p>
+          <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:.75rem;">
+            <li style="font-size:.9rem;color:var(--muted);padding:.75rem;border:1px solid var(--line);">
+              <strong style="color:var(--text);display:block;margin-bottom:.3rem;">Escolha 3 favoritas</strong>
+              Não as que você menos gostou — as que mais fazem sentido. Essa diferença muda completamente a qualidade do feedback.
+            </li>
+            <li style="font-size:.9rem;color:var(--muted);padding:.75rem;border:1px solid var(--line);">
+              <strong style="color:var(--text);display:block;margin-bottom:.3rem;">Explique o porquê de cada escolha</strong>
+              "Gostei do 7 porque sente como o escudo e a chave se integram" é feedback acionável. "Achei bonito" não é.
+            </li>
+            <li style="font-size:.9rem;color:var(--muted);padding:.75rem;border:1px solid var(--line);">
+              <strong style="color:var(--text);display:block;margin-bottom:.3rem;">Peça de ajuste, não de recomeço</strong>
+              A partir das 3 favoritas, os ajustes são feitos sobre o que já funciona — não sobre uma folha em branco.
+            </li>
+          </ul>
+
+          <div class="callout">
+            <strong>E se eu pedir pra deixar maior?</strong> Ajuste de tamanho
+            quase sempre esconde uma questão de fundo — o símbolo não está
+            comunicando o que deveria. Nesse caso, investigo a causa antes
+            de aplicar o ajuste superficial. Isso não é teimosia — é o que garante
+            que o resultado final não seja um símbolo que envelhece mal.
+          </div>
+        </div>
+
+        <div class="etapa__visual">
+          <div class="visual-presentation" aria-label="15 opções de símbolo na apresentação">
+            <!-- Row 1: 5 options -->
+            <div class="vp-row">
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><path d="M20 5 L32 12 L32 28 C32 36 20 40 20 40 C20 40 8 36 8 28 L8 12 Z"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><circle cx="20" cy="20" r="13"/><line x1="20" y1="7" x2="20" y2="33"/><line x1="7" y1="20" x2="33" y2="20"/></svg>
+              </div>
+              <div class="vp-item vp-item--selected">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="1.4"><path d="M20 5 L32 12 L32 28 C32 36 20 40 20 40 C20 40 8 36 8 28 L8 12 Z"/><line x1="20" y1="16" x2="20" y2="30"/><line x1="14" y1="22" x2="26" y2="22"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><path d="M20 6 L34 16 L28 33 L12 33 L6 16 Z"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><rect x="8" y="8" width="24" height="24" rx="2"/><circle cx="20" cy="20" r="6"/></svg>
+              </div>
+            </div>
+            <!-- Row 2: 5 options -->
+            <div class="vp-row">
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><path d="M20 5 C10 10 8 20 12 28 C16 35 28 35 32 28 C36 20 30 10 20 5Z"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><path d="M8 32 L20 8 L32 32 Z"/><line x1="14" y1="24" x2="26" y2="24"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><circle cx="20" cy="20" r="13"/><path d="M14 20 C14 15 26 15 26 20 C26 25 14 25 14 20Z"/></svg>
+              </div>
+              <div class="vp-item vp-item--selected">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="1.4"><path d="M20 5 L35 20 L20 35 L5 20 Z"/><path d="M20 12 L28 20 L20 28 L12 20 Z" stroke-width=".8"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><path d="M8 8 L32 8 L32 28 C32 34 20 38 20 38 C20 38 8 34 8 28 Z"/></svg>
+              </div>
+            </div>
+            <!-- Row 3: 5 options -->
+            <div class="vp-row">
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><path d="M10 30 C10 20 15 8 20 6 C25 8 30 20 30 30" /><line x1="10" y1="30" x2="30" y2="30"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><rect x="8" y="14" width="24" height="18" rx="1"/><path d="M14 14 L14 10 C14 7 26 7 26 10 L26 14"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><path d="M6 20 L20 6 L34 20 M20 6 L20 34"/></svg>
+              </div>
+              <div class="vp-item">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--text)" stroke-width="1.2"><circle cx="20" cy="18" r="8"/><line x1="20" y1="26" x2="20" y2="36"/><line x1="15" y1="32" x2="25" y2="32"/></svg>
+              </div>
+              <div class="vp-item vp-item--selected">
+                <svg viewBox="0 0 40 40" fill="none" stroke="var(--accent)" stroke-width="1.4"><path d="M20 5 L33 14 L28 34 L12 34 L7 14 Z"/><line x1="20" y1="14" x2="20" y2="28"/><line x1="14" y1="21" x2="26" y2="21"/></svg>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:.72rem;color:var(--faint);margin-top:.75rem;text-align:center;letter-spacing:.06em;">
+            15 opções em preto/branco — 3 selecionadas (destacadas em ouro)
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA Final ─────────────────────────────────────────────── -->
+  <section class="processo-cta" id="contato">
+    <div class="container">
+      <p class="label label--accent">Vamos começar</p>
+      <h2>Pronto para começar seus Substantivos Visuais?</h2>
+      <p>
+        O processo começa com uma conversa. Me conta o que você quer que
+        sua marca transmita — eu cuido do resto.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;">
+        <a href="mailto:ola@caiopires.com" class="btn btn--accent">
+          Falar com Caio
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 8h10M9 4l4 4-4 4"/>
+          </svg>
+        </a>
+        <a href="index.html" class="btn btn--outline">Ver o portfólio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__logo">Caio Pires<span>®</span></span>
+        <span class="footer__copy">© 2025 — Símbolo de Marca</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.querySelector('.nav__hamburger');
+    const navLinks  = document.querySelector('.nav__links');
+    const navCta    = document.querySelector('.nav__cta');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        const open = navLinks.style.display === 'flex';
+        navLinks.style.cssText  = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:1.5rem var(--px);gap:1.25rem;z-index:99;';
+        if (!open) { navCta.style.cssText = 'display:block;position:absolute;top:calc(60px + 7rem + 60px);left:var(--px);right:var(--px);z-index:99;text-align:center;'; }
+        else { navCta.style.cssText = ''; }
+      });
+    }
+
+    // Highlight active nav section
+    const sections = document.querySelectorAll('[id]');
+    const navAnchorLinks = document.querySelectorAll('nav[aria-label] a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchorLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${entry.target.id}` ? 'var(--text)' : 'var(--muted)';
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // Animate visual panels on scroll
+    const animObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.etapa__visual, .etapa__text, .callout').forEach(el => {
+      el.style.cssText = (el.classList.contains('etapa__text') ? '' : '') +
+        'opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease;';
+      animObserver.observe(el);
+    });
+
+    // Animate dots in sketch counter
+    const dotPanel = document.querySelector('.visual-count');
+    if (dotPanel) {
+      const dotObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          const dots = dotPanel.querySelectorAll('.visual-count__dot');
+          dots.forEach((dot, i) => {
+            setTimeout(() => {
+              dot.style.transform = 'scale(1)';
+              dot.style.opacity = '1';
+            }, i * 25);
+          });
+        }
+      }, { threshold: 0.3 });
+      dotObserver.observe(dotPanel);
+      dotPanel.querySelectorAll('.visual-count__dot').forEach(d => {
+        d.style.cssText = 'transform:scale(0);opacity:0;transition:transform .25s ease, opacity .25s ease;';
+      });
+    }
+  </script>
+</body>
+</html>
