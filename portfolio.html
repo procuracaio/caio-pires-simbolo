@@ -53,12 +53,15 @@
         <li><a href="index.html#contato">Contato</a></li>
       </ul>
       <a href="index.html#contato" class="btn btn--primary nav__cta">Iniciar projeto</a>
-      <button class="nav__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button class="nav__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
+  <a href="#main" class="skip-link">Ir para o conteúdo</a>
 
   <!-- ─── Hero ─────────────────────────────────────────────────── -->
-  <section style="padding-top:calc(60px + var(--section-py));padding-bottom:var(--section-py);border-bottom:1px solid var(--line);">
+  <section id="main" style="padding-top:calc(60px + var(--section-py));padding-bottom:var(--section-py);border-bottom:1px solid var(--line);">
     <div class="container">
       <p class="label">Portfólio</p>
       <h1 style="font-family:var(--font-head);font-weight:700;font-size:clamp(2.25rem,6vw,5rem);letter-spacing:-.025em;line-height:1.02;margin:.75rem 0 1.25rem;max-width:16ch;">
@@ -160,11 +163,18 @@
 
   <script>
     const hamburger = document.querySelector('.nav__hamburger');
-    const navLinks  = document.querySelector('.nav__links');
-    if (hamburger) {
+    const navMenu   = document.querySelector('.nav__links');
+    if (hamburger && navMenu) {
       hamburger.addEventListener('click', () => {
-        const open = navLinks.style.display === 'flex';
-        navLinks.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:1.5rem var(--px);gap:1.25rem;z-index:99;';
+        const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', String(!isOpen));
+        navMenu.classList.toggle('nav__links--open', !isOpen);
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.nav')) {
+          hamburger.setAttribute('aria-expanded', 'false');
+          navMenu.classList.remove('nav__links--open');
+        }
       });
     }
   </script>
