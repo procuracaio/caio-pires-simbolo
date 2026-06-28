@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio — Caio Pires</title>
+  <meta name="description" content="Símbolos de marca criados com processo estruturado. Do levantamento dos Substantivos Visuais ao entregável final.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--line);
+    }
+    .logo-cell {
+      aspect-ratio: 1;
+      background: var(--bg-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18%;
+      transition: background .2s;
+      cursor: default;
+      overflow: hidden;
+    }
+    .logo-cell:hover { background: #1e1c1a; }
+    .logo-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform .3s ease, opacity .2s;
+    }
+    .logo-cell:hover img { transform: scale(1.06); }
+
+    @media (max-width: 1024px) { .logo-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 768px)  { .logo-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px)  { .logo-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Nav ──────────────────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Caio Pires<span>®</span></a>
+      <ul class="nav__links">
+        <li><a href="processo.html">O Processo</a></li>
+        <li><a href="portfolio.html" style="color:var(--text)">Portfólio</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+      <a href="index.html#contato" class="btn btn--primary nav__cta">Iniciar projeto</a>
+      <button class="nav__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────── -->
+  <section style="padding-top:calc(60px + var(--section-py));padding-bottom:var(--section-py);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <p class="label">Portfólio</p>
+      <h1 style="font-family:var(--font-head);font-weight:700;font-size:clamp(2.25rem,6vw,5rem);letter-spacing:-.025em;line-height:1.02;margin:.75rem 0 1.25rem;max-width:16ch;">
+        Símbolos criados com processo.
+      </h1>
+      <p style="color:var(--muted);max-width:44ch;font-size:1rem;line-height:1.65;">
+        Cada símbolo abaixo passou pelas mesmas 4 etapas — Substantivos Visuais,
+        cinquenta sketches, vetorização em grid e rodada de revisão estruturada.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── Grid de logos ─────────────────────────────────────────── -->
+  <section>
+    <div class="logo-grid">
+
+      <div class="logo-cell"><img src="portfolio/Logofolio--01.svg" alt="Logo 01" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--02.svg" alt="Logo 02" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--03.svg" alt="Logo 03" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--04.svg" alt="Logo 04" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--05.svg" alt="Logo 05" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio--06.svg" alt="Logo 06" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--07.svg" alt="Logo 07" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--08.svg" alt="Logo 08" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--09.svg" alt="Logo 09" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--10.svg" alt="Logo 10" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio--11.svg" alt="Logo 11" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--12.svg" alt="Logo 12" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--13.svg" alt="Logo 13" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--14.svg" alt="Logo 14" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--15.svg" alt="Logo 15" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio--16.svg" alt="Logo 16" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--17.svg" alt="Logo 17" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--18.svg" alt="Logo 18" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--19.svg" alt="Logo 19" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--20.svg" alt="Logo 20" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio--21.svg" alt="Logo 21" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--22.svg" alt="Logo 22" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--23.svg" alt="Logo 23" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--24.svg" alt="Logo 24" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--25.svg" alt="Logo 25" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio--26.svg" alt="Logo 26" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--27.svg" alt="Logo 27" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--28.svg" alt="Logo 28" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--29.svg" alt="Logo 29" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--30.svg" alt="Logo 30" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio--31.svg" alt="Logo 31" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--32.svg" alt="Logo 32" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--33.svg" alt="Logo 33" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--34.svg" alt="Logo 34" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio--35.svg" alt="Logo 35" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio---36.svg" alt="Logo 36" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---37.svg" alt="Logo 37" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---38.svg" alt="Logo 38" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---39.svg" alt="Logo 39" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---40.svg" alt="Logo 40" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio---41.svg" alt="Logo 41" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---42.svg" alt="Logo 42" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---43.svg" alt="Logo 43" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---44.svg" alt="Logo 44" loading="lazy"></div>
+      <div class="logo-cell"><img src="portfolio/Logofolio---45.svg" alt="Logo 45" loading="lazy"></div>
+
+      <div class="logo-cell"><img src="portfolio/Logofolio---46.svg" alt="Logo 46" loading="lazy"></div>
+
+    </div>
+  </section>
+
+  <!-- ─── CTA ──────────────────────────────────────────────────── -->
+  <section class="cta-final" id="contato">
+    <div class="container">
+      <p class="label">Vamos começar</p>
+      <h2>Pronto para criar o seu?</h2>
+      <p>O processo começa com uma conversa. Em média 4 a 6 semanas do primeiro conceito ao símbolo finalizado.</p>
+      <a href="mailto:ola@caiopires.com" class="btn btn--primary">
+        Falar com Caio
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__logo">Caio Pires<span>®</span></span>
+        <span class="footer__copy">© 2025 — Símbolo de Marca</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.nav__hamburger');
+    const navLinks  = document.querySelector('.nav__links');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        const open = navLinks.style.display === 'flex';
+        navLinks.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:1.5rem var(--px);gap:1.25rem;z-index:99;';
+      });
+    }
+  </script>
+</body>
+</html>
