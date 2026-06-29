@@ -295,10 +295,9 @@
   <!-- ─── Supabase SDK ──────────────────────────────────────────── -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // ── Credenciais Supabase ────────────────────────────────────────
-    // Substitua pelos valores em: supabase.com → projeto → Settings > API
     const SUPABASE_URL      = 'https://lbkgzphzkwbpcdfrhzdn.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_tUaJ5Pz-921ZE-MAO-3T1w_Buo_ZP3g';
+    const RESEND_API_KEY    = 're_AVsCRZG4_P3GZQtZPeFyw91KqiDm7b8dp';
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ── Mobile nav ──────────────────────────────────────────────────
@@ -360,7 +359,7 @@
       successMsg.classList.remove('visible');
       errorMsg.classList.remove('visible');
 
-      const { error } = await db.from('briefings').insert({
+      const data = {
         nome_empresa:          nomeEmpresa,
         descricao:             form.descricao.value.trim(),
         produtos:              form.produtos.value.trim(),
@@ -375,7 +374,9 @@
         palavras_chave:        form.palavras_chave.value.trim(),
         uso_marca:             form.uso_marca.value.trim(),
         responsavel_aprovacao: form.responsavel_aprovacao.value.trim(),
-      });
+      };
+
+      const { error } = await db.from('briefings').insert(data);
 
       if (error) {
         submitBtn.classList.remove('btn--loading');
@@ -383,11 +384,89 @@
         errorMsg.classList.add('visible');
         console.error(error);
       } else {
+        // Notificação por e-mail via Resend
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${RESEND_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: 'Briefing <onboarding@resend.dev>',
+            to: ['cpires.design@gmail.com'],
+            subject: `Novo briefing recebido: ${data.nome_empresa}`,
+            html: buildEmailHtml(data),
+          }),
+        });
+
         form.style.display = 'none';
         submitBtn.style.display = 'none';
         successMsg.classList.add('visible');
         successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
+    }
+
+    function buildEmailHtml(d) {
+      const row = (q, a) => `
+        <tr>
+          <td style="padding:10px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8C8880;">${q}</td>
+        </tr>
+        <tr>
+          <td style="padding:0 0 18px;font-size:15px;color:#F2EEE8;line-height:1.6;white-space:pre-wrap;">${a || '<span style="color:#3A3835">Não respondido</span>'}</td>
+        </tr>`;
+
+      const section = (label, rows) => `
+        <tr><td style="padding:24px 0 8px;">
+          <p style="margin:0 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#C9A84C;">${label}</p>
+          <table width="100%" cellpadding="0" cellspacing="0">${rows}</table>
+          <hr style="border:none;border-top:1px solid #252220;margin:0;">
+        </td></tr>`;
+
+      return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:0;background:#0E0E0E;font-family:'DM Sans',Arial,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#0E0E0E;padding:40px 20px;">
+<tr><td>
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#161614;border:1px solid #252220;border-radius:8px;overflow:hidden;">
+  <tr><td style="padding:32px 36px 24px;border-bottom:1px solid #252220;">
+    <p style="margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:#C9A84C;">Novo briefing</p>
+    <h1 style="margin:0;font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;font-weight:700;color:#F2EEE8;letter-spacing:-.02em;">${d.nome_empresa}</h1>
+  </td></tr>
+  <tr><td style="padding:8px 36px 32px;">
+    <table width="100%" cellpadding="0" cellspacing="0">
+      ${section('01 — Sobre a empresa',
+        row('Qual é o nome da empresa?', d.nome_empresa) +
+        row('O que a empresa faz?', d.descricao) +
+        row('Produtos ou serviços', d.produtos) +
+        row('Como a empresa nasceu?', d.historia)
+      )}
+      ${section('02 — Objetivo do projeto',
+        row('Motivo para buscar nova identidade', d.motivo) +
+        row('Resultado esperado', d.resultado) +
+        row('Planos para os próximos anos', d.planos)
+      )}
+      ${section('03 — Público e mercado',
+        row('Público principal', d.publico) +
+        row('O que o público valoriza', d.valores_publico) +
+        row('Concorrentes e referências', d.concorrentes)
+      )}
+      ${section('04 — Posicionamento',
+        row('Diferenciais da empresa', d.diferenciais) +
+        row('Palavras-chave da marca', d.palavras_chave)
+      )}
+      ${section('05 — Uso e aprovação',
+        row('Onde a marca será usada', d.uso_marca) +
+        row('Responsável pela aprovação', d.responsavel_aprovacao)
+      )}
+    </table>
+    <p style="margin:24px 0 0;font-size:12px;color:#3A3835;text-align:center;">
+      Caio Pires · Símbolo de Marca
+    </p>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body></html>`;
     }
   </script>
 </body>
