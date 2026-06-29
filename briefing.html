@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Briefing Inicial — Caio Pires</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .briefing-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-raised);
+    }
+
+    .form-section__header {
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 88px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      padding: 0.85rem 1rem;
+      resize: vertical;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-textarea::placeholder {
+      color: var(--faint);
+    }
+
+    .form-footer {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 0.5rem;
+    }
+
+    .form-footer .btn {
+      font-size: 1rem;
+      padding: 0.9rem 2.5rem;
+    }
+
+    .form-status {
+      display: none;
+      padding: 1.25rem 1.5rem;
+      border-radius: 6px;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .form-status--success {
+      background: rgba(201, 168, 76, 0.08);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      color: var(--accent);
+    }
+
+    .form-status--error {
+      background: rgba(200, 80, 80, 0.07);
+      border: 1px solid rgba(200, 80, 80, 0.2);
+      color: #d97070;
+    }
+
+    .form-status.visible { display: block; }
+
+    .btn--loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .form-section { padding: 1.75rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Nav ──────────────────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Caio Pires<span>®</span></a>
+      <ul class="nav__links">
+        <li><a href="processo.html">O Processo</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+      <a href="index.html#contato" class="btn btn--primary nav__cta">Iniciar projeto</a>
+      <button class="nav__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <a href="#main" class="skip-link">Ir para o conteúdo</a>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────── -->
+  <section id="main" style="padding-top:calc(60px + var(--section-py));padding-bottom:2.5rem;border-bottom:1px solid var(--line);">
+    <div class="container">
+      <p class="label">Briefing Inicial</p>
+      <h1 style="font-family:var(--font-head);font-weight:700;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.025em;line-height:1.05;margin:.75rem 0 1.25rem;max-width:20ch;">
+        Vamos conhecer sua empresa.
+      </h1>
+      <p style="color:var(--muted);max-width:52ch;font-size:1rem;line-height:1.65;">
+        Responda com calma — não existe resposta certa ou errada. Quanto mais honesto e específico você for, mais assertiva fica a direção criativa. Leva em média 20 a 30 minutos.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── Formulário ────────────────────────────────────────────── -->
+  <section style="padding-top:3rem;padding-bottom:var(--section-py);">
+    <div class="container">
+
+      <form class="briefing-wrap" id="briefing-form" novalidate>
+
+        <!-- 01 — Sobre a empresa -->
+        <div class="form-section" data-animate>
+          <div class="form-section__header">
+            <p class="label">01 — Sobre a empresa</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q1">Qual é o nome da empresa?</label>
+            <textarea class="form-textarea" id="q1" name="nome_empresa" rows="2" placeholder="Ex: Studio Forma" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q2">O que a empresa faz, em uma frase simples?</label>
+            <textarea class="form-textarea" id="q2" name="descricao" rows="3" placeholder="Ex: Ajudamos pequenas marcas de moda a vender online com mais consistência visual."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q3">Quais produtos ou serviços a empresa oferece?</label>
+            <textarea class="form-textarea" id="q3" name="produtos" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q4">Como a empresa nasceu?</label>
+            <textarea class="form-textarea" id="q4" name="historia" rows="4" placeholder="O que motivou a criação? Há quanto tempo existe?"></textarea>
+          </div>
+        </div>
+
+        <!-- 02 — Objetivo do projeto -->
+        <div class="form-section" data-animate>
+          <div class="form-section__header">
+            <p class="label">02 — Objetivo do projeto</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q5">Qual foi o motivo que levou a empresa a buscar uma nova identidade visual neste momento?</label>
+            <textarea class="form-textarea" id="q5" name="motivo" rows="4" placeholder="O que mudou? O que não está funcionando na marca atual?"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q6">Qual resultado a empresa espera alcançar com a nova marca?</label>
+            <textarea class="form-textarea" id="q6" name="resultado" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q7">Quais são os planos da empresa para os próximos anos?</label>
+            <textarea class="form-textarea" id="q7" name="planos" rows="4" placeholder="Expansão, novos produtos, novos mercados..."></textarea>
+          </div>
+        </div>
+
+        <!-- 03 — Público e mercado -->
+        <div class="form-section" data-animate>
+          <div class="form-section__header">
+            <p class="label">03 — Público e mercado</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q8">Quem é o público principal da empresa?</label>
+            <textarea class="form-textarea" id="q8" name="publico" rows="4" placeholder="Idade, perfil, como ele se comporta, o que ele consome..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q9">O que esse público mais valoriza ao escolher uma empresa como a sua?</label>
+            <textarea class="form-textarea" id="q9" name="valores_publico" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q10">Quem são os principais concorrentes ou referências do mercado?</label>
+            <textarea class="form-textarea" id="q10" name="concorrentes" rows="4" placeholder="Liste nomes, links ou descreva. O que você admira e o que evita neles?"></textarea>
+          </div>
+        </div>
+
+        <!-- 04 — Posicionamento -->
+        <div class="form-section" data-animate>
+          <div class="form-section__header">
+            <p class="label">04 — Posicionamento</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q11">Quais são os principais diferenciais da empresa?</label>
+            <textarea class="form-textarea" id="q11" name="diferenciais" rows="4" placeholder="O que faz com que um cliente escolha vocês e não o concorrente?"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q12">Quais 3 a 5 palavras melhor descrevem como a marca deve ser percebida pelo público?</label>
+            <textarea class="form-textarea" id="q12" name="palavras_chave" rows="3" placeholder="Ex: moderno, acessível, confiável, humano, preciso"></textarea>
+          </div>
+        </div>
+
+        <!-- 05 — Uso e aprovação -->
+        <div class="form-section" data-animate>
+          <div class="form-section__header">
+            <p class="label">05 — Uso e aprovação</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q13">Onde a marca será mais usada?</label>
+            <textarea class="form-textarea" id="q13" name="uso_marca" rows="3" placeholder="Ex: Instagram, cartão de visita, embalagem, fachada, uniforme, site..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="q14">Quem será responsável pela aprovação final?</label>
+            <textarea class="form-textarea" id="q14" name="responsavel_aprovacao" rows="2" placeholder="Nome e cargo ou função"></textarea>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Submit + feedback (fora do form para visibilidade após envio) -->
+      <div class="form-footer" id="form-footer">
+        <button type="button" class="btn btn--accent" id="submit-btn" onclick="submitBriefing()">
+          Enviar briefing
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;">
+            <path d="M3 8h10M9 4l4 4-4 4"/>
+          </svg>
+        </button>
+        <div class="form-status form-status--success" id="form-success" role="alert">
+          Briefing recebido com sucesso. Caio entrará em contato em breve para dar continuidade ao projeto.
+        </div>
+        <div class="form-status form-status--error" id="form-error" role="alert">
+          Algo deu errado ao enviar. Tente novamente ou entre em contato pelo e-mail
+          <a href="mailto:ola@caiopires.com" style="color:inherit;text-decoration:underline;">ola@caiopires.com</a>.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__logo">Caio Pires<span>®</span></span>
+        <span class="footer__copy">© 2025 — Símbolo de Marca</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Supabase SDK ──────────────────────────────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // ── Credenciais Supabase ────────────────────────────────────────
+    // Substitua pelos valores em: supabase.com → projeto → Settings > API
+    const SUPABASE_URL      = 'https://lbkgzphzkwbpcdfrhzdn.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_tUaJ5Pz-921ZE-MAO-3T1w_Buo_ZP3g';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // ── Mobile nav ──────────────────────────────────────────────────
+    const hamburger = document.querySelector('.nav__hamburger');
+    const navMenu   = document.querySelector('.nav__links');
+    const navCta    = document.querySelector('.nav__cta');
+    if (hamburger && navMenu) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', String(!isOpen));
+        navMenu.classList.toggle('nav__links--open', !isOpen);
+        if (navCta) navCta.classList.toggle('nav__cta--mobile', !isOpen);
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.nav')) {
+          hamburger.setAttribute('aria-expanded', 'false');
+          navMenu.classList.remove('nav__links--open');
+          if (navCta) navCta.classList.remove('nav__cta--mobile');
+        }
+      });
+    }
+
+    // ── Scroll animations ───────────────────────────────────────────
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('[data-animate]').forEach((el, i) => {
+        el.style.cssText += `opacity:0;transform:translateY(20px);transition:opacity .5s ${i * 0.08}s ease,transform .5s ${i * 0.08}s ease;`;
+        observer.observe(el);
+      });
+    }
+
+    // ── Envio do formulário ─────────────────────────────────────────
+    async function submitBriefing() {
+      const form       = document.getElementById('briefing-form');
+      const submitBtn  = document.getElementById('submit-btn');
+      const successMsg = document.getElementById('form-success');
+      const errorMsg   = document.getElementById('form-error');
+
+      // Validação mínima: nome da empresa
+      const nomeEmpresa = form.nome_empresa.value.trim();
+      if (!nomeEmpresa) {
+        form.nome_empresa.focus();
+        form.nome_empresa.style.borderColor = 'var(--accent)';
+        return;
+      }
+
+      submitBtn.classList.add('btn--loading');
+      submitBtn.textContent = 'Enviando…';
+      successMsg.classList.remove('visible');
+      errorMsg.classList.remove('visible');
+
+      const { error } = await db.from('briefings').insert({
+        nome_empresa:          nomeEmpresa,
+        descricao:             form.descricao.value.trim(),
+        produtos:              form.produtos.value.trim(),
+        historia:              form.historia.value.trim(),
+        motivo:                form.motivo.value.trim(),
+        resultado:             form.resultado.value.trim(),
+        planos:                form.planos.value.trim(),
+        publico:               form.publico.value.trim(),
+        valores_publico:       form.valores_publico.value.trim(),
+        concorrentes:          form.concorrentes.value.trim(),
+        diferenciais:          form.diferenciais.value.trim(),
+        palavras_chave:        form.palavras_chave.value.trim(),
+        uso_marca:             form.uso_marca.value.trim(),
+        responsavel_aprovacao: form.responsavel_aprovacao.value.trim(),
+      });
+
+      if (error) {
+        submitBtn.classList.remove('btn--loading');
+        submitBtn.innerHTML = 'Enviar briefing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+        errorMsg.classList.add('visible');
+        console.error(error);
+      } else {
+        form.style.display = 'none';
+        submitBtn.style.display = 'none';
+        successMsg.classList.add('visible');
+        successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</body>
+</html>
