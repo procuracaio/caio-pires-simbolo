@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Briefings</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Gate ─────────────────────────────────────────────────────── */
+    #gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--px);
+    }
+
+    .gate-box {
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .gate-box h1 {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin: 0.75rem 0 0.5rem;
+    }
+
+    .gate-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .gate-input {
+      width: 100%;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      letter-spacing: 0.15em;
+      box-sizing: border-box;
+      margin-bottom: 1rem;
+      transition: border-color .2s;
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .gate-error {
+      color: #d97070;
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    /* ── Dashboard ────────────────────────────────────────────────── */
+    #dashboard { display: none; }
+
+    .dash-header {
+      padding: calc(60px + 2.5rem) var(--px) 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dash-header h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      margin: .5rem 0 .5rem;
+    }
+
+    .dash-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .dash-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem var(--px) var(--section-py);
+    }
+
+    /* ── Briefing card ────────────────────────────────────────────── */
+    .briefing-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .briefing-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.75rem;
+      background: var(--bg-raised);
+      cursor: pointer;
+      gap: 1rem;
+      transition: background .2s;
+    }
+
+    .briefing-card__head:hover { background: #1a1917; }
+
+    .briefing-card__empresa {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .briefing-card__date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .briefing-card__chevron {
+      color: var(--muted);
+      font-size: 1rem;
+      transition: transform .25s;
+      flex-shrink: 0;
+    }
+
+    .briefing-card.open .briefing-card__chevron { transform: rotate(180deg); }
+
+    .briefing-card__body {
+      display: none;
+      padding: 0 1.75rem 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .briefing-card.open .briefing-card__body { display: block; }
+
+    .section-block {
+      margin-top: 1.75rem;
+    }
+
+    .section-block:first-child { margin-top: 1.5rem; }
+
+    .qa-item {
+      margin-bottom: 1.25rem;
+    }
+
+    .qa-item:last-child { margin-bottom: 0; }
+
+    .qa-question {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .qa-answer {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .qa-answer--empty {
+      color: var(--faint);
+      font-style: italic;
+    }
+
+    /* ── Empty / loading ──────────────────────────────────────────── */
+    .dash-empty {
+      text-align: center;
+      padding: 4rem 0;
+      color: var(--muted);
+    }
+
+    .dash-empty p { margin: 0; font-size: 0.95rem; }
+
+    .dash-loading {
+      text-align: center;
+      padding: 3rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Gate ────────────────────────────────────────────────────── -->
+  <div id="gate">
+    <div class="gate-box">
+      <p class="label">Área restrita</p>
+      <h1>Caio Pires</h1>
+      <p>Digite a senha para ver os briefings</p>
+      <input
+        class="gate-input"
+        type="password"
+        id="gate-input"
+        placeholder="••••••••"
+        autocomplete="current-password"
+      >
+      <button class="btn btn--accent" style="width:100%" onclick="checkPassword()">Entrar</button>
+      <p class="gate-error" id="gate-error">Senha incorreta.</p>
+    </div>
+  </div>
+
+  <!-- ── Dashboard ───────────────────────────────────────────────── -->
+  <div id="dashboard">
+    <nav class="nav">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Caio Pires<span>®</span></a>
+        <span style="font-size:.8rem;color:var(--muted);">Admin</span>
+      </div>
+    </nav>
+
+    <div class="dash-header container">
+      <p class="label">Área administrativa</p>
+      <h1>Briefings recebidos</h1>
+      <p id="dash-count">Carregando…</p>
+    </div>
+
+    <div class="dash-body" id="dash-body">
+      <div class="dash-loading">Carregando briefings…</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL      = 'https://lbkgzphzkwbpcdfrhzdn.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_tUaJ5Pz-921ZE-MAO-3T1w_Buo_ZP3g';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Altere para a senha que quiser
+    const ADMIN_PASSWORD = 'caio2025';
+
+    // ── Gate ─────────────────────────────────────────────────────────
+    document.getElementById('gate-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    function checkPassword() {
+      const val = document.getElementById('gate-input').value;
+      if (val === ADMIN_PASSWORD) {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        loadBriefings();
+      } else {
+        document.getElementById('gate-error').style.display = 'block';
+        document.getElementById('gate-input').value = '';
+        document.getElementById('gate-input').focus();
+      }
+    }
+
+    // ── Carregar briefings ────────────────────────────────────────────
+    const SECTIONS = [
+      {
+        label: '01 — Sobre a empresa',
+        fields: [
+          { key: 'nome_empresa',  q: 'Qual é o nome da empresa?' },
+          { key: 'descricao',     q: 'O que a empresa faz, em uma frase simples?' },
+          { key: 'produtos',      q: 'Quais produtos ou serviços a empresa oferece?' },
+          { key: 'historia',      q: 'Como a empresa nasceu?' },
+        ]
+      },
+      {
+        label: '02 — Objetivo do projeto',
+        fields: [
+          { key: 'motivo',    q: 'Qual foi o motivo que levou a empresa a buscar uma nova identidade visual?' },
+          { key: 'resultado', q: 'Qual resultado a empresa espera alcançar com a nova marca?' },
+          { key: 'planos',    q: 'Quais são os planos da empresa para os próximos anos?' },
+        ]
+      },
+      {
+        label: '03 — Público e mercado',
+        fields: [
+          { key: 'publico',         q: 'Quem é o público principal da empresa?' },
+          { key: 'valores_publico', q: 'O que esse público mais valoriza ao escolher uma empresa como a sua?' },
+          { key: 'concorrentes',    q: 'Quem são os principais concorrentes ou referências do mercado?' },
+        ]
+      },
+      {
+        label: '04 — Posicionamento',
+        fields: [
+          { key: 'diferenciais',  q: 'Quais são os principais diferenciais da empresa?' },
+          { key: 'palavras_chave', q: 'Quais 3 a 5 palavras descrevem como a marca deve ser percebida?' },
+        ]
+      },
+      {
+        label: '05 — Uso e aprovação',
+        fields: [
+          { key: 'uso_marca',             q: 'Onde a marca será mais usada?' },
+          { key: 'responsavel_aprovacao', q: 'Quem será responsável pela aprovação final?' },
+        ]
+      },
+    ];
+
+    async function loadBriefings() {
+      const { data, error } = await db
+        .from('briefings')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      const body = document.getElementById('dash-body');
+      const count = document.getElementById('dash-count');
+
+      if (error) {
+        body.innerHTML = `<div class="dash-empty"><p>Erro ao carregar: ${error.message}</p></div>`;
+        count.textContent = '';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        count.textContent = 'Nenhum briefing recebido ainda.';
+        body.innerHTML = `<div class="dash-empty"><p>Quando um cliente enviar, aparece aqui.</p></div>`;
+        return;
+      }
+
+      count.textContent = `${data.length} briefing${data.length > 1 ? 's' : ''} recebido${data.length > 1 ? 's' : ''}`;
+      body.innerHTML = data.map((row, i) => buildCard(row, i)).join('');
+    }
+
+    function buildCard(row, index) {
+      const date = new Date(row.created_at).toLocaleDateString('pt-BR', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      const sections = SECTIONS.map(sec => {
+        const items = sec.fields.map(f => {
+          const val = row[f.key];
+          const isEmpty = !val || val.trim() === '';
+          return `
+            <div class="qa-item">
+              <p class="qa-question">${f.q}</p>
+              <p class="qa-answer${isEmpty ? ' qa-answer--empty' : ''}">${isEmpty ? 'Não respondido' : escapeHtml(val)}</p>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="section-block">
+            <p class="label" style="margin-bottom:1rem;">${sec.label}</p>
+            ${items}
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="briefing-card" id="card-${index}">
+          <div class="briefing-card__head" onclick="toggleCard(${index})">
+            <span class="briefing-card__empresa">${escapeHtml(row.nome_empresa || 'Sem nome')}</span>
+            <span class="briefing-card__date">${date}</span>
+            <span class="briefing-card__chevron">▾</span>
+          </div>
+          <div class="briefing-card__body">${sections}</div>
+        </div>`;
+    }
+
+    function toggleCard(i) {
+      document.getElementById(`card-${i}`).classList.toggle('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
